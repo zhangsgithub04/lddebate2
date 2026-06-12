@@ -1,1 +1,70 @@
 @import "tailwindcss";
+
+:root {
+	--background: #f4efe6;
+	--background-strong: #e6dccd;
+	--surface: rgba(255, 252, 246, 0.84);
+	--surface-strong: rgba(255, 249, 240, 0.96);
+	--border: rgba(79, 54, 37, 0.14);
+	--foreground: #22170f;
+	--muted: #6f5a49;
+	--accent: #8b2e1a;
+	--accent-soft: #f4d9cf;
+	--secondary: #1f4f46;
+	--secondary-soft: #d4ebe5;
+	--warning: #b45309;
+	--warning-soft: #fde7c7;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	color: var(--foreground);
+	background:
+		radial-gradient(circle at top left, rgba(139, 46, 26, 0.12), transparent 24%),
+		radial-gradient(circle at top right, rgba(31, 79, 70, 0.14), transparent 26%),
+		linear-gradient(180deg, var(--background) 0%, #efe6d8 55%, #f7f3ed 100%);
+	font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+	font: inherit;
+}
+
+::selection {
+	background: rgba(139, 46, 26, 0.18);
+}
+
+@layer utilities {
+	.panel {
+		@apply rounded-3xl border shadow-sm backdrop-blur-sm;
+		border-color: var(--border);
+		background: var(--surface);
+	}
+
+	.panel-strong {
+		background: var(--surface-strong);
+	}
+
+	.text-muted {
+		color: var(--muted);
+	}
+
+	.bg-paper-grid {
+		background-image:
+			linear-gradient(rgba(79, 54, 37, 0.05) 1px, transparent 1px),
+			linear-gradient(90deg, rgba(79, 54, 37, 0.05) 1px, transparent 1px);
+		background-position: center;
+		background-size: 28px 28px;
+	}
+}

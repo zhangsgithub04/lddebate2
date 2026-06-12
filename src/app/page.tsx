@@ -1,7 +1,9 @@
+import { DebateDashboard } from "@/components/DebateDashboard";
+
 export default function Home() {
   return (
-    <main>
-      <div>Hello world!</div>
+    <main className="min-h-screen px-4 py-8 sm:px-6 lg:px-10">
+      <DebateDashboard />
     </main>
   );
 }

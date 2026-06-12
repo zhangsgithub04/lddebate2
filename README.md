@@ -1,34 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LD Realtime Debate Coach
 
-## Getting Started
+LD Realtime Debate Coach is a Next.js 15 App Router prototype for practicing a full Lincoln-Douglas round against one AI debater over the OpenAI Realtime API.
 
-First, run the development server:
+## Features
+
+- Full seven-stage LD round timeline.
+- Human chooses Affirmative or Negative; the AI automatically takes the other side.
+- Prep bank support with 3- or 4-minute settings per side.
+- Secure server route for ephemeral Realtime session credentials.
+- Browser WebRTC connection with microphone capture and model audio playback.
+- Transcript grouped by stage with Markdown export.
+- Flow notes that track framework, contentions, responses, turns, drops, and voters.
+
+## Install
+
+```bash
+npm install
+```
+
+## Environment Variables
+
+Copy `.env.example` to `.env.local` and set:
+
+```bash
+OPENAI_API_KEY=your_openai_api_key
+OPENAI_REALTIME_MODEL=gpt-realtime
+OPENAI_REALTIME_BASE_URL=https://api.openai.com/v1
+```
+
+- `OPENAI_API_KEY` is used only on the Next.js server.
+- `OPENAI_REALTIME_MODEL` defaults to `gpt-realtime`.
+- `OPENAI_REALTIME_BASE_URL` defaults to `https://api.openai.com/v1`.
+- For providers that require a different GA host/path (for example `/openai/v1`), set `OPENAI_REALTIME_BASE_URL` accordingly.
+- If `gpt-realtime` is unavailable in your account, change `OPENAI_REALTIME_MODEL` to another Realtime-compatible model.
+
+## Run The App
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000` in a Chromium-based browser or Safari with microphone access enabled.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Microphone Requirements
 
-## Learn More
+- The browser must allow microphone access for WebRTC input audio.
+- If microphone permission is denied, the Realtime connection will fail until permission is granted.
+- Audio is streamed live to the Realtime API; raw audio is not stored by default.
 
-To learn more about Next.js, take a look at the following resources:
+## Data Handling
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Raw audio recording is disabled by default.
+- Transcript turns and flow notes are stored in client-side app state for the active session.
+- The browser receives only an ephemeral Realtime client secret from `app/api/realtime/session/route.ts`.
+- `OPENAI_API_KEY` is never exposed to the browser.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Structure
 
-## Deploy on Vercel
+- `src/app/page.tsx`: main debate dashboard page.
+- `src/app/api/realtime/session/route.ts`: secure ephemeral Realtime session route.
+- `src/hooks/useRealtimeDebate.ts`: browser WebRTC + Realtime data channel hook.
+- `src/lib/*`: typed debate model, LD stage helpers, state store, instructions builder, transcript export.
+- `src/components/*`: dashboard, timers, timeline, transcript, CX, and flow notes UI.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Notes
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- This project is intended as a complete local prototype.
+- The app records transcript and flow notes so the AI can respond to prior arguments across the round.
+- For production deployment, verify your chosen Realtime model, voice settings, and account limits before shipping.
